@@ -29,6 +29,13 @@ The static site is written to `dist/` and can be deployed as-is to Vercel, Netli
 
 **All content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).** It was generated from the resume, and every component reads from it.
 
+The app store catalog is [`public/apps.json`](public/apps.json). Ride TFT release updates are dispatched from the private `amideo5/ride_tft` repository and read through the GitHub Releases API. Configure these repository secrets for automatic updates:
+
+- In this website repository, `RIDE_TFT_RELEASE_TOKEN`: a fine-grained token restricted to `amideo5/ride_tft` with **Contents: read**.
+- In `amideo5/ride_tft`, `WEBSITE_REPOSITORY_DISPATCH_TOKEN`: a fine-grained token restricted to this website repository with **Actions: write**, used only to send the `ride-tft-release` repository dispatch event.
+
+The updater publishes only downloadable `.apk` assets and fails if the latest release has none. Because `ride_tft` is private, its GitHub release APK link is not publicly downloadable; make the source repository public or provide a public download host if store visitors should be able to install the app.
+
 | To change… | Edit |
 | --- | --- |
 | Name, intro, email, LinkedIn, GitHub | `profile` |

@@ -54,6 +54,44 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "ride-tft",
+            "name": "Ride TFT",
+            "shortDescription": "A landscape Android motorcycle cockpit prototype with maps, riding navigation and GPS ride telemetry.",
+            "description": "Ride TFT is a landscape Android motorcycle cockpit prototype. It combines a pitched 3D Mapbox map with Mappls two-wheeler routing, GPS speed and heading, turn guidance, ride tracking and local ride summaries. Bike RPM, gear and fuel readings are placeholders and are not connected to a motorcycle ECU.",
+            "category": "Travel",
+            "icon": "apps/ride-tft/icon.png",
+            "features": [
+                "Landscape motorcycle cockpit",
+                "3D maps and two-wheeler routing",
+                "GPS speed, heading and ride distance",
+                "Turn guidance and route progress",
+                "Local ride summaries"
+            ],
+            "repo_url": "https://github.com/amideo5/ride_tft",
+            "topics": [
+                "motorcycle",
+                "navigation",
+                "android"
+            ],
+            "updated_at": "2026-12-14T12:33:34Z",
+            "release": {
+                "tag_name": "v0.2.1",
+                "name": "Ride TFT v0.2.1",
+                "body": "**Full Changelog**: https://github.com/amideo5/ride_tft/commits/v0.2.1",
+                "published_at": "2026-12-14T12:33:34Z",
+                "html_url": "https://github.com/amideo5/ride_tft/releases/tag/v0.2.1",
+                "assets": [
+                    {
+                        "name": "Ride-TFT-v0.2.1.apk",
+                        "size": 121496371,
+                        "browser_download_url": "https://github.com/amideo5/ride_tft/releases/download/v0.2.1/Ride-TFT-v0.2.1.apk",
+                        "content_type": "application/vnd.android.package-archive",
+                        "platform": "android"
+                    }
+                ]
+            }
         }
     ]
 }
