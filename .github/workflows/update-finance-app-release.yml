@@ -84,17 +84,36 @@ jobs:
           assets = []
 
           for asset in release_data.get("assets", []):
+              name = asset.get("name", "")
+              lower_name = name.lower()
+          
+              if lower_name.endswith(".apk"):
+                  platform = "android"
+                  priority = 0
+              elif lower_name.endswith(".aab"):
+                  platform = "android"
+                  priority = 1
+              elif lower_name.endswith(".ipa"):
+                  platform = "ios"
+                  priority = 2
+              else:
+                  platform = "other"
+                  priority = 3
+          
               assets.append({
-                  "name": asset.get("name", ""),
+                  "name": name,
                   "size": asset.get("size", 0),
-                  "browser_download_url": asset.get(
-                      "browser_download_url", ""
-                  ),
-                  "content_type": asset.get(
-                      "content_type", "application/octet-stream"
-                  )
+                  "browser_download_url": asset.get("browser_download_url", ""),
+                  "content_type": asset.get("content_type", "application/octet-stream"),
+                  "platform": platform,
+                  "priority": priority
               })
-
+          
+          assets.sort(key=lambda x: x["priority"])
+          
+          for asset in assets:
+              asset.pop("priority")
+          
           published_at = release_data.get("published_at")
 
           if not published_at:
