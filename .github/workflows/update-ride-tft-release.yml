@@ -6,6 +6,11 @@ on:
       - ride-tft-release
 
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag, e.g. v0.2.3. Leave empty for latest."
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -28,33 +33,38 @@ jobs:
       - name: Fetch Ride TFT release
         shell: bash
         env:
-          RIDE_TFT_RELEASE_TOKEN: ${{ secrets.RIDE_TFT_RELEASE_TOKEN }}
-          RELEASE_TAG: ${{ github.event.client_payload.tag_name }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag_name }}
+          MANUAL_TAG: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
-
-          if [ -z "$RIDE_TFT_RELEASE_TOKEN" ]; then
-            echo "RIDE_TFT_RELEASE_TOKEN is required."
-            exit 1
+      
+          RELEASE_TAG="${DISPATCH_TAG:-${MANUAL_TAG:-}}"
+      
+          if [ -n "$RELEASE_TAG" ]; then
+            echo "Fetching exact release: $RELEASE_TAG"
+      
+            export RELEASE_TAG
+            ENCODED_TAG=$(python3 -c \
+              'import os, urllib.parse; print(urllib.parse.quote(os.environ["RELEASE_TAG"], safe=""))')
+      
+            RELEASE_URL="https://api.github.com/repos/amideo5/ride_tft/releases/tags/$ENCODED_TAG"
+          else
+            echo "Fetching latest published release."
+            RELEASE_URL="https://api.github.com/repos/amideo5/ride_tft/releases/latest"
           fi
-
-          if [ -z "$RELEASE_TAG" ]; then
-            echo "No release tag received. Use workflow_dispatch only with a supplied tag or add a latest-release fallback."
-            exit 1
-          fi
-
-          ENCODED_TAG=$(python3 -c \
-            'import os, urllib.parse; print(urllib.parse.quote(os.environ["RELEASE_TAG"], safe=""))')
-
-          curl --fail --silent --show-error \
+      
+          curl --fail-with-body --silent --show-error \
             --header "Accept: application/vnd.github+json" \
-            --header "Authorization: Bearer $RIDE_TFT_RELEASE_TOKEN" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/amideo5/ride_tft/releases/tags/$ENCODED_TAG" \
+            "$RELEASE_URL" \
             --output ride-tft-release.json
-
+      
           python3 -m json.tool ride-tft-release.json > /dev/null
-
+      
+          echo "Fetched release:"
+          python3 -c \
+            'import json; print(json.load(open("ride-tft-release.json"))["tag_name"])'
+      
       - name: Update apps.json
         shell: bash
         run: |
