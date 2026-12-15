@@ -67,7 +67,8 @@
                 "3D maps and two-wheeler routing",
                 "GPS speed, heading and ride distance",
                 "Turn guidance and route progress",
-                "Local ride summaries"
+                "Local ride summaries",
+                "In-app music player"
             ],
             "repo_url": "https://github.com/amideo5/ride_tft",
             "topics": [
