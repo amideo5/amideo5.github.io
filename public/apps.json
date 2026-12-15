@@ -62,6 +62,14 @@
             "description": "Ride TFT is a landscape Android motorcycle cockpit. It combines a pitched 3D Mapbox map with Mappls two-wheeler routing, GPS speed and heading, turn guidance, ride tracking and local ride summaries. Bike RPM, gear and fuel readings are placeholders and are not connected to a motorcycle ECU.",
             "category": "Travel",
             "icon": "apps/ride-tft/icon.png",
+            "screenshots": [
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-40-21-160_com.ridetft.ride_tft.jpg",
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-40-59-875_com.ridetft.ride_tft.jpg",
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-41-19-028_com.ridetft.ride_tft.jpg",
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-41-21-997_com.ridetft.ride_tft.jpg",
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-41-47-265_com.ridetft.ride_tft.jpg",
+                "apps/ride-tft/screenshots/Screenshot_2026-12-15-09-41-57-340_com.ridetft.ride_tft.jpg"
+            ],
             "features": [
                 "Landscape motorcycle cockpit",
                 "3D maps and two-wheeler routing",
