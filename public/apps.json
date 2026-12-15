@@ -58,8 +58,8 @@
         {
             "id": "ride-tft",
             "name": "Ride TFT",
-            "shortDescription": "A landscape Android motorcycle cockpit prototype with maps, riding navigation and GPS ride telemetry.",
-            "description": "Ride TFT is a landscape Android motorcycle cockpit prototype. It combines a pitched 3D Mapbox map with Mappls two-wheeler routing, GPS speed and heading, turn guidance, ride tracking and local ride summaries. Bike RPM, gear and fuel readings are placeholders and are not connected to a motorcycle ECU.",
+            "shortDescription": "A landscape Android motorcycle cockpit with maps, riding navigation and GPS ride telemetry.",
+            "description": "Ride TFT is a landscape Android motorcycle cockpit. It combines a pitched 3D Mapbox map with Mappls two-wheeler routing, GPS speed and heading, turn guidance, ride tracking and local ride summaries. Bike RPM, gear and fuel readings are placeholders and are not connected to a motorcycle ECU.",
             "category": "Travel",
             "icon": "apps/ride-tft/icon.png",
             "features": [
